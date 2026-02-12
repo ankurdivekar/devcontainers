@@ -1,5 +1,5 @@
 # Base stage with common dependencies
-FROM python:3.12-slim AS base
+FROM python:3.13-slim AS base
 
 # Install uv
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv

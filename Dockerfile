@@ -37,8 +37,14 @@ ENV UV_PROJECT_ENVIRONMENT=/home/appuser/.venv
 # Install only production dependencies into the user-owned environment
 RUN uv sync --no-dev
 
-# Copy application code
+# Copy application code and download script
 COPY ./app ./app
+COPY ./scripts ./scripts
+
+# Pre-download model weights at build time so the container starts instantly
+# with no outbound network dependency at runtime.
+ENV MODEL_WEIGHTS_DIR=/app/weights
+RUN uv run python scripts/download_weights.py
 
 # Run with production server
 CMD ["uv", "run", "fastapi", "run", "app/main.py", "--host", "0.0.0.0"]

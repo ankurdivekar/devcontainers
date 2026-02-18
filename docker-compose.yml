@@ -8,3 +8,9 @@ services:
       - "8000:8000"
     environment:
       - ENV=production
+      - MODEL_WEIGHTS_DIR=/home/appuser/model-weights
+    volumes:
+      - model_weights:/home/appuser/model-weights
+
+volumes:
+  model_weights:

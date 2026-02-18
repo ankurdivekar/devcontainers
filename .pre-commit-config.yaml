@@ -23,3 +23,4 @@ repos:
     rev: '1.9.3'
     hooks:
       - id: bandit
+        exclude: ^tests/

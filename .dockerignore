@@ -1,0 +1,16 @@
+# VCS
+.git
+
+# Local environments
+.venv
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Test caches
+.pytest_cache/
+
+# Runtime model weights
+weights/
+*.pth
